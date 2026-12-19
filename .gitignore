@@ -1,0 +1,9 @@
+firmware/configs/app_config.h
+build*/
+sdkconfig
+sdkconfig.old
+managed_components/
+__pycache__/
+*.pyc
+.pio/
+.craftif/

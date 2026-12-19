@@ -1,0 +1,198 @@
+Extracted text from GridTest_FirmGen_ESP32C6_Specification.pdf (application/pdf). Auto-generated sidecar for AI search — edit the source document, not this file.
+
+[page 1]
+GRIDTEST HARDWARE-FIRMWARE SPECIFICATION • CRAFTIFAI FIRMGEN
+GridTest Firmware & Exact Pinout Spec
+
+3× Glyph ESP32-C6 Boards (U1, U2, U3) + 3× I2C LCD Backpacks (H1, H2, H3) Connected to the
+Local Python Server
+
+Updated With Carrier Schematic Pinouts (Schematic4)
+This specification maps every physical pin on the PCBCUPID Glyph-C6 (ESP32-C6) boards U1, U2, and U3 to its exact
+ESP32-C6   GPIO  number, matrix probe channel (via   2.2 kΩ  protection resistors), shared I2C bus (   SDA=GPIO4 ,
+SCL=GPIO5  on U2), and carrier peripherals (Limit Switches, Red/Green LEDs, Buzzer, and Servo Gate). All three Glyph
+boards connect over Wi-Fi to the laptop’s Local Python Server.
+
+U1 (Glyph-C6 #1 — Carrier + Probes)   U2 (Glyph-C6 #2 — I2C Master + Servo)
+11 probe channels (  1–7, 10–13   ), Limit Switches   17 probe channels (  34–40, 43–46, 48–53   ), Servo (D19 ),
+( D20, D21   ), LEDs (D14, D15  ), Buzzer (D18 ),   shared I2C bus (  SDA/SCL  ) to U13   &  H1–H3  .
+U4 (A0–A3)   .
+
+U3 (Glyph-C6 #3 — Probe Matrix)   H1, H2, H3 (3× I2C Expander Modules)
+16 probe channels (  14–16, 21–33   ) + 4× expansion header   16×2 LCD I2C backpacks (PCF8574) on   +5V  /GND  / SDA /
+lines 1A0–1A3   on  U12 .   SCL   driving remaining probe pins via  R .
+
+Project: GridTest — Low-Cost Automated Bare PCB Electrical Tester
+FirmGen Portal: https://developer.craftifai.com/products/firmgen
+Target SDK: Espressif   ESP-IDF   (ESP32-C6) +   FreeRTOS
+
+[page 2]
+1. System Topology: U1, U2, U3 → Local Python Server
+2. PCBCUPID Glyph-C6 Pin Label → ESP32-C6 GPIO Mapping
+Board Pin Glyph Label ESP32-C6 GPIO Board Pin Glyph Label ESP32-C6 GPIO
+1 SCL GPIO5 15 / 14 3V3 3.3V Power
+2 SDA GPIO4 16 / 28 GND Ground
+3 A3 GPIO3 17 D9 GPIO9  (BOOT strap)
+4 A2 GPIO2 18 D14 GPIO14
+5 A1 GPIO1 19 D15 GPIO15
+6 A0 GPIO0 20 D18 GPIO18
+7 D6 GPIO6 21 D19 GPIO19
+8 D7 GPIO7 22 D20 GPIO20
+9 D8 GPIO8 23 SCK GPIO21
+10 USB 5V VBUS 24 MO GPIO22
+11 / 13 RST / ENABLE CHIP_PU 25 MI GPIO23
+12 BAT(+) Battery + 26 / 27 RX / TX GPIO17  / GPIO16
+Local Python Server (Laptop)
+Wi-Fi TCP Step Coordinator + Gerber Netlist
+U1 · Glyph-C6 #1
+Probes: 1–7, 10–13 + U4 (A0–A3)
+Sw: D20,D21 | LEDs: D14,D15 | Buz: D18
+U2 · Glyph-C6 #2
+Probes: 34–40, 43–46, 48–53
+Servo: D19 | I2C: SDA(4), SCL(5) → H1–H3
+U3 · Glyph-C6 #3
+Probes: 14–16, 21–33
+Header U12: 1A0–1A3 (GPIO0–GPIO3)
+64-Pin 8×8 Needle Bed (2.54 mm) + H1, H2, H3 I2C LCD Backpacks (PCF8574)
+GridTest × CraftifAI FirmGen — Exact ESP32-C6 Schematic & Pinout Spec U1 + U2 + U3 Glyph-C6 → Local Python Server
+GridTest Bare PCB Tester • FirmGen Target: ESP-IDF / FreeRTOS Page 2 of 5
+
+[page 3]
+GridTest × CraftifAI FirmGen — Exact ESP32-C6 Schematic & Pinout Spec   U1 + U2 + U3 Glyph-C6 → Local Python Server
+
+3. Exact Schematic Pin Assignments (U1, U2, U3 & Peripherals)
+
+3.1 U1 — Glyph-C6 #1 (Carrier Controller + 11 Direct Probe Channels)
+
+Glyph Pin (GPIO)   Schematic Net / Part   Function   Firmware Configuration
+
+D8  (  GPIO8 )   U6 (R) → 1   Probe Pin 1   INPUT_PULLUP  idle;   OUTPUT LOW  when driven
+
+D7  (  GPIO7 )   U7 (R) → 2   Probe Pin 2   INPUT_PULLUP  idle;   OUTPUT LOW  when driven
+
+D6  (  GPIO6 )   R → 3   Probe Pin 3   INPUT_PULLUP  idle;   OUTPUT LOW  when driven
+
+SDA  (   GPIO4 )   U9 (R) → 4   Probe Pin 4   Used as regular GPIO (not I2C on U1)
+
+SCL  (   GPIO5 )   R → 5   Probe Pin 5   Used as regular GPIO (not I2C on U1)
+
+D9  (  GPIO9 )   U10 (R) → 6   Probe Pin 6   INPUT_PULLUP  (keep high at boot; strap pin)
+
+D19  (   GPIO19 )   U11 (R) → 7   Probe Pin 7   INPUT_PULLUP  idle;   OUTPUT LOW  when driven
+
+MO  (  GPIO22 )   U15 (R) → 10   Probe Pin 10   INPUT_PULLUP  idle;   OUTPUT LOW  when driven
+
+MI  (  GPIO23 )   U16 (R) → 11   Probe Pin 11   INPUT_PULLUP  idle;   OUTPUT LOW  when driven
+
+RX  (  GPIO17 )   U17 (R) → 12   Probe Pin 12   Reassigned from UART0 RX to Probe GPIO
+
+TX  (  GPIO16 )   R → 13   Probe Pin 13   Reassigned from UART0 TX to Probe GPIO
+
+D14  (   GPIO14 )   L1 Red → GND   Fail Status LED   OUTPUT  (HIGH = Fail Red ON)
+
+D15  (   GPIO15 )   L2 Green → GND   Pass Status LED   OUTPUT  (HIGH = Pass Green ON)
+
+D18  (   GPIO18 )   BUZZER1 (+) → GND   Audible Buzzer   OUTPUT  / LEDC tone on Pass/Fail
+
+D20  (   GPIO20 )   U37 (C, NO→GND)   Limit Switch #2   INPUT_PULLUP  (active LOW when lid closed)
+
+SCK  (   GPIO21 )   U36 (C, NO→GND)   Limit Switch #1   INPUT_PULLUP  (active LOW when lid closed)
+
+A0–A3  (   GPIO0–3 )   U4 (xh2.54-4p)   Aux Header A0–A3   4-pin expansion / auxiliary channels
+
+3.2 U2 — Glyph-C6 #2 (17 Probe Channels + Shared I2C Bus + Servo Gate)
+
+Glyph Pin (GPIO)   Schematic Net / Part   Function & Notes
+
+D8..D6  (   GPIO8,7,6 )   U30–U32 (R) → 34..36   Probe Pins   34, 35, 36
+
+A0..A3  (   GPIO0..3 )   U33–U35, R → 37..40   Probe Pins   37, 38, 39, 40
+
+D9, D14, D15, D18   U19–U21, R → 43..46   Probe Pins   43, 44, 45, 46
+( GPIO9,14,15,18 )
+
+D20, SCK, MO, MI, RX,   U24–U28, R → 48..53   Probe Pins   48, 49, 50, 51, 52, 53
+TX  (  GPIO20–23,17,16 )
+
+D19  (   GPIO19 )   U22 Servo SIG   Servo Gate (50 Hz LEDC PWM; U22 powered by   +5V  /   GND )
+
+SDA  (   GPIO4 ),   SCL   SDA ,   SCL  →   U13  &   Shared I2C Master Bus controlling all 3× LCD I2C expanders (   H1, H2,
+( GPIO5 )   H1–H3   H3 )
+
+USB  (Pin 19)   +5V   5V carrier power rail
+
+GridTest Bare PCB Tester • FirmGen Target: ESP-IDF / FreeRTOS   Page 3 of 5
+
+[page 4]
+GridTest × CraftifAI FirmGen — Exact ESP32-C6 Schematic & Pinout Spec   U1 + U2 + U3 Glyph-C6 → Local Python Server
+
+3.3 U3 — Glyph-C6 #3 (16 Direct Probe Channels + U12 Header)
+
+Glyph Pin (GPIO)   Schematic Net / Part   Function & Notes
+
+D8, D7, D6  (   GPIO8, 7,   U39, U40, R → 14, 15,   Probe Pins   14, 15, 16
+6 )   16
+
+SDA, SCL  (   GPIO4, 5 )   U46, R → 21, 22   Probe Pins   21, 22  (used as GPIO probes on U3)
+
+D9..TX   U48–U57, R → 23..33   Probe Pins   23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33
+( GPIO9,14,15,18–
+23,17,16 )
+
+A0..A3  (   GPIO0..3 )   U12 (xh2.54-4p)   4-pin header nets   1A0, 1A1, 1A2, 1A3
+
+3.4 H1, H2, H3 — 3× 16×2 LCD I2C Backpack Modules (PCF8574)
+Each I2C module (`H1`, `H2`, `H3` —   XY-PZ2.54V-01-16P ) connects to the shared I2C bus (   SDA=GPIO4 ,   SCL=GPIO5  driven by
+U2) and uses   +5V  (Pin 15) and   GND  (Pin 16). On the 16-pin header, pins   d7..d0  (Pins 3–10) and   en, rd, rs  (Pins 11–13)
+route through series resistors   R  to the remaining probe pins of the 64-pin matrix. Set unique   A0/A1/A2  solder jumpers on
+H1 ,  H2 , and   H3  (e.g.,  0x27 ,   0x26 ,   0x25 ).
+
+GridTest Bare PCB Tester • FirmGen Target: ESP-IDF / FreeRTOS   Page 4 of 5
+
+[page 5]
+4. Wi-Fi Local Server Step Protocol
+All three Glyph ESP32-C6 boards connect as Wi-Fi STA clients to the laptop’s Local Python Server (persistent TCP socket
+with TCP_NODELAY ). The server drives one probe pin LOW at a time and polls all boards: 
+HELLO  (Glyph → Server): Registers board_id  ( 1 =U1, 2 =U2, 3 =U3) and owned channel list.
+LID_EVENT  (U1 → Server): Debounced state of Limit Switches U36  ( GPIO21 ) & U37  ( GPIO20 ).
+DRIVE_LOW  (Server → Target Board): Sets one probe channel (GPIO or PCF8574 bit) to OUTPUT LOW .
+READ_ALL  (Server → U1, U2, U3): Returns bitmask of all owned GPIOs (plus H1/H2/H3  I2C reads from U2).
+RELEASE  (Server → Target Board): Restores the driven channel to INPUT_PULLUP .
+SET_RESULT  (Server → U1 & U2): U1 drives LEDs ( GPIO14/15 ) + Buzzer ( GPIO18 ); U2 drives Servo ( GPIO19 ).
+Important ESP32-C6 Hardware Notes for FirmGen: (1) GPIO16/17  ( TX/RX ) are used as probe GPIOs on U1/U2/U3—
+disable UART0 console logging on those pins (use USB Serial/JTAG for debug logs). (2) GPIO9  ( D9 ) is a boot-strap pin
+—keep it INPUT_PULLUP  at reset. (3) PCF8574 I2C backpacks run on 5V VCC; verify I2C pull-ups go to 3.3V (`U13` 3.3V)
+or use a level shifter if needed. 
+5. Ready-to-Paste FirmGen Master Prompt (Exact Pinout Included)
+Build production-ready ESP-IDF FreeRTOS firmware for the "GridTest" 64-pin bare PCB tester using three PCBCUPID 
+Glyph-C6 (ESP32-C6) boards (BOARD_ID = 1, 2, or 3) connected via Wi-Fi STA TCP to a Local Python Server 
+(SERVER_IP, SERVER_PORT, TCP_NODELAY enabled).
+Safety & USB Logging:
+- Use USB Serial/JTAG for ESP_LOG output so GPIO16 (TX) and GPIO17 (RX) are free as probe GPIOs.
+- At boot and idle, ALL probe GPIOs and I2C expander pins MUST be INPUT_PULLUP (never drive HIGH).
+- Only ONE channel across all 3 boards is driven OUTPUT LOW at any instant.
+Exact Pin Mapping by BOARD_ID:
+1) BOARD_ID == 1 (U1 - Carrier Controller + 11 Probes):
+   - Probe GPIOs (11): GPIO8(pin1), GPIO7(pin2), GPIO6(pin3), GPIO4(pin4), GPIO5(pin5), GPIO9(pin6), 
+GPIO19(pin7), GPIO22(pin10), GPIO23(pin11), GPIO17(pin12), GPIO16(pin13).
+   - Limit Switches (active-low, 30ms debounce): GPIO21 (U36), GPIO20 (U37). Send LID_EVENT on change.
+   - LEDs: GPIO14 (Red/Fail), GPIO15 (Green/Pass). Buzzer: GPIO18.
+2) BOARD_ID == 2 (U2 - 17 Probes + I2C Expanders H1/H2/H3 + Servo):
+   - Probe GPIOs (17): GPIO8(34), GPIO7(35), GPIO6(36), GPIO0(37), GPIO1(38), GPIO2(39), GPIO3(40), GPIO9(43), 
+GPIO14(44), GPIO15(45), GPIO18(46), GPIO20(48), GPIO21(49), GPIO22(50), GPIO23(51), GPIO17(52), GPIO16(53).
+   - Shared I2C Master (driver/i2c_master): SDA=GPIO4, SCL=GPIO5 (100kHz/400kHz) polling 3x PCF8574 LCD 
+backpacks at 0x27, 0x26, 0x25 (write 0xFF for quasi-input; clear single bit for LOW).
+   - Servo Gate: GPIO19 via LEDC 50Hz PWM (Pass angle vs Fail angle).
+3) BOARD_ID == 3 (U3 - 16 Probes + U12 Aux):
+   - Probe GPIOs (16): GPIO8(14), GPIO7(15), GPIO6(16), GPIO4(21), GPIO5(22), GPIO9(23), GPIO14(24), GPIO15(25), 
+GPIO18(26), GPIO19(27), GPIO20(28), GPIO21(29), GPIO22(30), GPIO23(31), GPIO17(32), GPIO16(33).
+TCP JSON Step Protocol:
+- Send HELLO on connect. Handle DRIVE_LOW(ch), READ_ALL(), RELEASE(ch), and SET_RESULT(PASS|FAIL).
+• 
+• 
+• 
+• 
+• 
+• 
+GridTest × CraftifAI FirmGen — Exact ESP32-C6 Schematic & Pinout Spec U1 + U2 + U3 Glyph-C6 → Local Python Server
+GridTest Bare PCB Tester • FirmGen Target: ESP-IDF / FreeRTOS Page 5 of 5

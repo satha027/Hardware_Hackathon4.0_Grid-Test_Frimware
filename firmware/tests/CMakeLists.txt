@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.16)
+project(gridtest_portable_tests C)
+enable_testing()
+add_executable(test_portable unit/test_portable.c
+    ../modules/protocol_engine.c ../modules/self_test.c ../modules/motion.c ../modules/frame_guard.c)
+target_include_directories(test_portable PRIVATE ../modules)
+target_compile_features(test_portable PRIVATE c_std_11)
+if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(test_portable PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wundef -Wformat=2)
+    target_link_libraries(test_portable PRIVATE m)
+endif()
+add_test(NAME portable_logic COMMAND test_portable)

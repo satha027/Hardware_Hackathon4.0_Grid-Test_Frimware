@@ -1,0 +1,24 @@
+{
+  "schema": 2,
+  "source": "User measured EasyEDA/perfboard mapping; row-major pin=(row-1)*8+column",
+  "rows": [
+    ["2rs","3d7","3d6","3d5","3d4","3en","3rw","3rs"],
+    ["3gmiso","3grx","3gtx","3gscl","3gsda","3gd8","3gd7","3gd6"],
+    ["3gd9","3gd15","3gd14","3gd18","3gd19","3gd20","3gsck","3gmosi"],
+    ["1gscl","1d7","1d6","1d5","1d4","1en","1rw","1rs"],
+    ["1gd6","1gsda","2d7","2d6","2d5","2d4","2en","2rw"],
+    ["1gd9","1gd19","1gmosi","1gmiso","1grx","1gtx","1gd8","1gd7"],
+    ["2gd9","2gd8","2gd7","2gd6","2ga0","2ga1","2ga2","2ga3"],
+    ["2gd14","2grx","2gd15","2gd18","2gd20","2gsck","2gmosi","2gmiso"]
+  ],
+  "glyph": {
+    "scl":[5,1],"sda":[4,2],"a3":[3,3],"a2":[2,4],"a1":[1,5],"a0":[0,6],
+    "d6":[6,7],"d7":[7,8],"d8":[8,9],"d9":[9,17],"d14":[14,18],"d15":[15,19],
+    "d18":[18,20],"d19":[19,21],"d20":[20,22],"sck":[21,23],"mosi":[22,24],
+    "miso":[23,25],"rx":[17,26],"tx":[16,27]
+  },
+  "ports": {"rs":[0,13],"rw":[1,12],"en":[2,11],"d4":[4,6],"d5":[5,5],"d6":[6,4],"d7":[7,3]},
+  "addresses": {"1":[38,62],"2":[37,61],"3":[39,63]},
+  "reserved_gpio": {"1":[0,1,2,3,14,15,18,20,21],"2":[4,5,19],"3":[0,1,2,3]},
+  "connector_note": "glyph second field is module board physical pin from supplied specification, not ESP32 package pin; ports second field is H1/H2/H3 16-pin header position"
+}
