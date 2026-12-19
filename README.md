@@ -2,9 +2,16 @@
 
 Firmware and host-side scan/simulation tools for the **GridTest** bare-PCB universal-grid continuity tester: **3× PCBCUPID Glyph-C6 (ESP32-C6)** boards (`U1`, `U2`, `U3`) + **3× PCF8574 I2C LCD backpacks** (`H1`, `H2`, `H3`) covering all **64 channels** (`8×8`, `2.54 mm` pitch).
 
-- **Related Repositories:**
-  - Main Web UI, Bridge & PlatformIO Firmware: https://github.com/satha027/Hardware_Hackathon4.0_Grid-Test_Code
-  - 3D CAD STL Models: https://github.com/satha027/Hardware_Hackathon4.0_Grid-Test_CAD
+- **Demo Video:** https://youtu.be/pIrQina_RH4?si=ijdruz-9N469hi0F
+
+## All Project Repositories
+
+| Repository | Contents |
+| :--- | :--- |
+| **Code & Web Workbench** | https://github.com/satha027/Hardware_Hackathon4.0_Grid-Test_Code |
+| **3D CAD Models (STL)** | https://github.com/satha027/Hardware_Hackathon4.0_Grid-Test_CAD |
+| **ESP-IDF Firmware (FirmGen)** *(this repo)* | https://github.com/satha027/Hardware_Hackathon4.0_Grid-Test_Frimware |
+| **PCB & Schematic** | https://github.com/satha027/Hardware_Hackathon4.0_Grid-Test_PCB |
 
 ## Configuration Setup
 
